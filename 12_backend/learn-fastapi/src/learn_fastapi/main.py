@@ -1,10 +1,10 @@
 from fastapi import FastAPI , Request , HTTPException, status, Depends
 from fastapi.exceptions import RequestValidationError
 # from fastapi.responses import JSONResponse
-# from fastapi.responses import HTMLResponse
+# from fastapi.responses import HTMLResponse 
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
-from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.exceptions import HTTPException as StarletteHTTPException 
 
 from sqlalchemy import select , func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -24,9 +24,6 @@ from .config import settings
 # Base.metadata.create_all(bind=engine)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # startup
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
     yield
     # shutdown
     await engine.dispose()
