@@ -10,11 +10,11 @@ from .database import AsyncSessionLocal, engine, Base
 from .image_utils import PROFILE_PICS_DIR
 from .main import app
 
-POPULATE_IMAGES_DIR = Path(__file__).resolve().parent / "populate_images"
+POPULATE_IMAGES_DIR = Path("populate_images")
 
 USERS = [
     {
-        "username": "Pratham Kumar Shaw",
+        "username": "PrathamKumarShaw",
         "email": "PrathamKumarShaw@gmail.com",
         "password": "TestPassword1!",
         "image": "pratham.jpg",
@@ -26,10 +26,10 @@ USERS = [
         # No image - uses default
     },
     {
-        "username": "WillowTheCat",
+        "username": "SwatiGupta",
         "email": "TestEmail3@test.com",
         "password": "TestPassword3!",
-        "image": "willow.png",
+        "image": "willow.png", 
     },
     {
         "username": "FarmDogs",
@@ -57,7 +57,7 @@ POSTS = [
         "content": "FastAPI has completely changed how I build APIs. The automatic documentation, type hints, and async support make development so much faster. Plus, the performance is incredible!",
     },
     {
-        "title": "Pratham Kumar Shaw Has the Best YouTube Tutorials!",
+        "title": "Pratham Has the Best YouTube Tutorials!",
         "content": "This was written by a viewer and definitely not by me... I mean him. Totally not written by him, but by me... a real viewer. Seriously, check out his channel for amazing Python content.",
     },
     {
@@ -65,7 +65,7 @@ POSTS = [
         "content": "I've been struggling with async programming for months, but FastAPI's approach finally made it click. Using 'async def' for endpoints and 'await' for database calls just makes sense.",
     },
     {
-        "title": "Shaw? I Barely Know Him!",
+        "title": "Pratham? I Barely Know Him!",
         "content": "Is anyone actually reading these blog posts? Do they really need to say anything? I can keep going all day. At least AI can... Claude, keep going, please.",
     },
     {
@@ -243,6 +243,7 @@ async def clear_existing_data() -> None:
 
     # Clear database tables (order respects foreign keys)
     async with AsyncSessionLocal() as db:
+        await db.execute(delete(models.PasswordResetToken))
         await db.execute(delete(models.Post))
         await db.execute(delete(models.User))
         await db.commit()
@@ -282,9 +283,10 @@ async def update_post_dates() -> None:
 
 
 async def populate() -> None:
-    # Create database tables before populating
+    # Create all database tables if they don't exist
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+
     transport = httpx.ASGITransport(app=app)
 
     async with httpx.AsyncClient(

@@ -11,6 +11,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from .database import get_db 
 from . import models 
+import hashlib
+import secrets
 
 password_hash = PasswordHash.recommended()
 
@@ -22,6 +24,14 @@ def hash_password(password: str) -> str:
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     return password_hash.verify(plain_password, hashed_password)
 
+
+def generate_reset_token() -> str:
+    """Generate a secure random token for password reset."""
+    return secrets.token_urlsafe(32)
+
+def hash_reset_token(token: str) -> str:
+    """Hash the reset token using SHA-256."""
+    return hashlib.sha256(token.encode()).hexdigest()
 
 
 ## create_access_token
