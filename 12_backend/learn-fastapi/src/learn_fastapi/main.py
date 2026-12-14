@@ -33,7 +33,7 @@ app = FastAPI(lifespan=lifespan)
 templates = Jinja2Templates(directory="src/learn_fastapi/templates")
 
 app.mount("/static", StaticFiles(directory="src/learn_fastapi/static"), name="static")
-app.mount("/media", StaticFiles(directory="src/learn_fastapi/media"), name="media")
+
 
 
 app.include_router(users.router, prefix="/api/users", tags=["users"])
